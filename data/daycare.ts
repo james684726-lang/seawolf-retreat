@@ -43,7 +43,7 @@ export const daycareChapters: {
   {
     number: "V", title: "Climate-controlled indoor comfort", kicker: "Cool when it counts", icon: "Thermometer",
     text: "When the Florida sun is at its strongest, dogs can retreat indoors to a climate-controlled space to rest and recharge.",
-    image: images.illusDen,
+    image: images.illusDenPhoto,
   },
   {
     number: "VI", title: "Water play", kicker: "When the weather allows", icon: "Waves",

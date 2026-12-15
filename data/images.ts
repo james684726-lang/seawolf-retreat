@@ -5,13 +5,15 @@
  *  - "concept"      = illustration of a PLANNED / future facility (labelled "Concept illustration")
  *  - "illustration" = editorial illustration of an existing space (labelled "Illustration")
  *  - "founder"      = authentic photograph of the founder (labelled "Our founder")
+ *  - "illustrative" = AI-generated lifestyle image supplied by the client; NOT the Hastings property
+ *                     (labelled "Illustrative image — not the retreat")
  */
 export type SiteImage = {
   src: string;
   alt: string;
   width: number;
   height: number;
-  kind: "photo" | "concept" | "illustration" | "founder";
+  kind: "photo" | "concept" | "illustration" | "founder" | "illustrative";
 };
 
 export const images = {
@@ -56,6 +58,23 @@ export const images = {
     src: "/images/founder/founder-with-dog.jpg",
     alt: "The founder of Sea Wolf Retreat smiling cheek-to-cheek with his husky–shepherd at home",
     width: 500, height: 342, kind: "founder",
+  },
+
+  // --- Client-supplied AI-generated lifestyle images (not the property) ---
+  illusVerandaPhoto: {
+    src: "/images/illustrative/veranda-founder-porch.jpg",
+    alt: "Illustrative image: the founder and his husky–shepherd sitting on a covered wooden porch",
+    width: 1344, height: 756, kind: "illustrative",
+  },
+  illusDenPhoto: {
+    src: "/images/illustrative/den-founder-lounge.jpg",
+    alt: "Illustrative image: the founder in a leather armchair beside his husky–shepherd in a warm wood-panelled lounge",
+    width: 1344, height: 756, kind: "illustrative",
+  },
+  illusLookoutPhoto: {
+    src: "/images/illustrative/lookout-founder-deck.jpg",
+    alt: "Illustrative image: the founder with his arm around his husky–shepherd on a wooden deck overlooking water",
+    width: 1248, height: 832, kind: "illustrative",
   },
 
   // --- Editorial illustrations (created for the site; NOT photographs) ---

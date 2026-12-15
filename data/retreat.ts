@@ -78,7 +78,7 @@ export const retreatAreas: RetreatArea[] = [
       "A covered transition between the outdoors and indoors — a place to settle, rehydrate with fresh filtered water and catch a breeze.", // DRAFT
     icon: "Sofa",
     status: "open",
-    image: images.illusVeranda,
+    image: images.illusVerandaPhoto,
   },
   {
     slug: "den",
@@ -92,7 +92,7 @@ export const retreatAreas: RetreatArea[] = [
     status: "open",
     // The client document contains unfurnished Den reference photos and a Den concept rendering.
     // Do NOT use the unfurnished photos to imply the finished look; label the rendering as a concept.
-    image: images.illusDen,
+    image: images.illusDenPhoto,
   },
   {
     slug: "kitchen",
@@ -130,6 +130,6 @@ export const retreatAreas: RetreatArea[] = [
     icon: "Binoculars",
     status: "coming-soon",
     statusNote: "Coming Soon",
-    image: images.illusLookout,
+    image: images.illusLookoutPhoto,
   },
 ];
