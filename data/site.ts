@@ -43,7 +43,7 @@ export const site = {
   social: [
     { id: "instagram", label: "Instagram", href: null as string | null },
     { id: "facebook", label: "Facebook", href: null as string | null },
-    { id: "youtube", label: "YouTube", href: null as string | null },
+    { id: "youtube", label: "YouTube", href: "https://youtube.com/@flyawayzephyr" as string | null },
   ],
 
   amenityNote:

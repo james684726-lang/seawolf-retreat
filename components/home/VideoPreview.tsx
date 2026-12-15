@@ -8,6 +8,8 @@ import ButtonLink from "@/components/ui/ButtonLink";
 export default async function VideoPreview() {
   const page = await getVideos({ pageSize: youtubeConfig.homepageCount });
   page.videos = page.videos.slice(0, youtubeConfig.homepageCount);
+  // Shorts section covers video on the homepage until the full channel feed is configured.
+  if (page.status !== "ok" || page.videos.length === 0) return null;
   return (
     <section className="section-y bg-forest text-ivory" aria-labelledby="videos-heading">
       <div className="container max-w-8xl">

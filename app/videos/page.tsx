@@ -7,6 +7,7 @@ import VideoGallery from "@/components/videos/VideoGallery";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { VideoCardSkeleton } from "@/components/ui/Skeleton";
 import { images } from "@/data/images";
+import YouTubeShortsSection from "@/components/shorts/YouTubeShortsSection";
 
 export const metadata = buildMetadata({
   title: "Our Retreat in Motion — Videos",
@@ -37,6 +38,7 @@ export default function VideosPage() {
         intro="Moments from the Meadow, the Grove and everywhere in between.">
         {channelUrl && <ButtonLink href={channelUrl} external variant="outline-light">Visit our YouTube channel</ButtonLink>}
       </PageHero>
+      <YouTubeShortsSection />
       <section className="section-y bg-ivory">
         <div className="container max-w-8xl">
           <Suspense fallback={<GalleryLoading />}><Gallery /></Suspense>

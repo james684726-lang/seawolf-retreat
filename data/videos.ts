@@ -8,7 +8,7 @@
  * No videos are hard-coded — the gallery shows an honest empty state until configured.
  */
 export const youtubeConfig = {
-  channelUrl: "" as string,  // e.g. https://www.youtube.com/@seawolfretreat
+  channelUrl: "https://youtube.com/@flyawayzephyr" as string,
   channelId: "" as string,   // starts with "UC…"
   playlistId: "" as string,  // starts with "PL…" — optional; wins over channelId if set
   pageSize: 9,

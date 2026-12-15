@@ -10,6 +10,7 @@ import FounderPreview from "@/components/home/FounderPreview";
 import GivingBackPreview from "@/components/home/GivingBackPreview";
 import VideoPreview from "@/components/home/VideoPreview";
 import FinalCTA from "@/components/home/FinalCTA";
+import YouTubeShortsSection from "@/components/shorts/YouTubeShortsSection";
 import { VideoCardSkeleton } from "@/components/ui/Skeleton";
 
 export const revalidate = 3600;
@@ -35,6 +36,7 @@ export default function HomePage() {
       <FounderPreview />
       <GivingBackPreview />
       <Suspense fallback={<VideoFallback />}><VideoPreview /></Suspense>
+      <YouTubeShortsSection />
       <FinalCTA />
     </>
   );

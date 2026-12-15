@@ -76,3 +76,8 @@
     .skeleton::after, .skeleton-dark::after { animation: none; }
   }
 }
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

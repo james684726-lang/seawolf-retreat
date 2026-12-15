@@ -31,7 +31,8 @@ export default function ButtonLink({
     </>
   );
   if (external || href.startsWith("tel:") || href.startsWith("mailto:")) {
-    return <a href={href} className={cls}>{inner}</a>;
+    const newTab = href.startsWith("http");
+    return <a href={href} className={cls} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{inner}</a>;
   }
   return <Link href={href} className={cls}>{inner}</Link>;
 }

@@ -7,6 +7,7 @@ const nextConfig = {
     remotePatterns: [
       // YouTube thumbnails (official CDN)
       { protocol: "https", hostname: "i.ytimg.com" },
+      { protocol: "https", hostname: "img.youtube.com" },
     ],
   },
 };
