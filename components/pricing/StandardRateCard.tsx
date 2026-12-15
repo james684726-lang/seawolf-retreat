@@ -1,4 +1,5 @@
-import { Clock, Sun } from "lucide-react";
+import { Clock, Mail, Sun } from "lucide-react";
+import { planMailto } from "@/lib/mailto";
 import { formatPrice, type standardRates } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,14 @@ export default function StandardRateCard({ rate, dark }: { rate: Rate; dark?: bo
       </p>
       <p className={cn("mt-3 text-sm uppercase tracking-[0.16em]", dark ? "text-cream/60" : "text-ink/55")}>{rate.unit}</p>
       <p className={cn("mt-8 border-t pt-6 leading-relaxed", dark ? "border-ivory/15 text-cream/75" : "border-forest/10 text-ink/70")}>{rate.detail}</p>
+      <a
+        href={planMailto({ name: `${rate.name} Daycare`, price: rate.price, details: [`${rate.unit}`, rate.detail, "Monday–Friday, 7:30 AM – 6:00 PM"] })}
+        className={cn("mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full py-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-500",
+          dark ? "bg-gold text-woodland hover:bg-gold-soft" : "border border-forest/30 text-forest hover:bg-forest hover:text-ivory")}
+      >
+        <Mail className="h-4 w-4" strokeWidth={1.6} aria-hidden />
+        Request {rate.name.toLowerCase()}
+      </a>
     </div>
   );
 }

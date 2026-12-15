@@ -32,7 +32,7 @@ Requires Node 18.18+ (tested on Node 22).
 | `/our-story` | The Story Behind Our Name |
 | `/giving-back` | Giving Back |
 | `/videos` | Our Retreat in Motion: full YouTube gallery |
-| `/contact` | Contact & Enrollment |
+| `/contact` | Contact & Enrollment (mailto form) |
 | `/privacy` | Privacy Policy (placeholder) |
 | `/add-on-revenue` | "Additional Revenue from Add-on Services". This page is **noindex, left out of the sitemap and not linked from the navigation**, because it holds internal planning figures. |
 
@@ -41,7 +41,7 @@ Every route has a branded `loading.tsx` skeleton. The site also has a custom 404
 ## 3. Project structure
 
 ```
-app/                 routes, loading.tsx skeletons, API routes (api/videos, api/contact), sitemap, robots
+app/                 routes, loading.tsx skeletons, API route (api/videos), sitemap, robots
 components/
   layout/            Header (dropdowns, hide-on-scroll), MobileMenu (full-screen, accessible), Footer
   home/              Hero, BrandIntro, RetreatPreview, DaycarePreview, RatesPreview, ExperiencesPreview,
@@ -59,7 +59,7 @@ components/
                      PendingCopy, AmenityNote, SocialIcon, JsonLd, Providers
   ui/                ButtonLink, Skeleton (Hero/Card/Pricing/Video/Text/Gallery skeletons)
 data/                site, navigation, images, retreat, daycare, pricing, experiences, kitchen, content, revenue, videos
-lib/                 utils, seo, fonts, youtube (server-only), contact (shared validation)
+lib/                 utils, seo, fonts, youtube (server-only), contact (validation), mailto (email templates)
 public/              images/property, images/dogs, logo, og
 ```
 
@@ -109,16 +109,16 @@ Real photos carry an "On the property" label. No stock or AI photos were added.
 
 Thumbnails load lazily. The `youtube-nocookie.com` iframe is only created when someone opens the modal. Results are cached for 1 hour.
 
-## 7. Contact form configuration
+## 7. Contact form & plan requests (mailto)
 
-`POST /api/contact` validates on both the client and the server and includes a honeypot field. Delivery uses the first option that is configured:
+Inquiries and plan requests go by **email using `mailto:` links** — no server or API keys needed.
 
-| Option | Variables |
-|---|---|
-| Resend email | `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (comma-separated is OK), `CONTACT_FROM_EMAIL` (a verified sender domain) |
-| Webhook (Zapier, Make, CRM…) | `CONTACT_WEBHOOK_URL`, which receives a JSON POST |
+- **Recipient:** `site.email` in `data/site.ts` (currently `tpearrow@genevafi.com`). Change it there to redirect everything.
+- **Contact form** (`/contact`): validates all fields, then opens the visitor's email app with a pre-filled subject and body (owner, email, phone, dog's name/breed/age, preferred service, message). The visitor presses **Send** in their email app; the site shows "Almost there" with an *Open email again* button and the address as a fallback.
+- **Plan buttons** (`/rates`): *Request full day*, *Request half day* and each package's *Request this package* open a pre-filled email naming the plan, price, per-day rate, savings and treat credits, with blank lines for the owner's details. No online payment is taken.
+- Templates live in `lib/mailto.ts`.
 
-If neither is set, the API returns `503 not_configured`. The form then says nothing was sent and shows the phone number. **It never fakes a success.**
+Note: mailto relies on the visitor having an email app set up; the email address is also shown on the page so they can write manually.
 
 ## 8. Content requiring client confirmation
 

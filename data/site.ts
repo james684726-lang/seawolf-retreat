@@ -12,7 +12,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.seawolfretreat.com",
 
   phone: { display: "(904) 789-4220", href: "tel:+19047894220", e164: "+19047894220" },
-  email: null as string | null, // TODO(client): supply a public inquiry email address
+  email: "tpearrow@genevafi.com" as string | null, // receives mailto: inquiries and plan requests
 
   // Do NOT add a street address until the client confirms one.
   location: {

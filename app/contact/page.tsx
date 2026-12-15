@@ -1,4 +1,4 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 import PageHero from "@/components/shared/PageHero";
@@ -42,6 +42,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                   <a href={site.phone.href} className="mt-5 flex items-center gap-4 font-serif text-4xl text-ivory hover:text-gold-soft">
                     <Phone className="h-7 w-7 text-gold" strokeWidth={1.2} aria-hidden />{site.phone.display}
                   </a>
+                  {site.email && (
+                    <a href={`mailto:${site.email}`} className="mt-4 flex items-center gap-4 text-base text-cream/85 hover:text-gold-soft">
+                      <Mail className="h-5 w-5 text-gold" strokeWidth={1.4} aria-hidden />{site.email}
+                    </a>
+                  )}
                   <dl className="mt-10 space-y-6 text-sm text-cream/75">
                     <div className="flex gap-4">
                       <dt><MapPin className="h-5 w-5 text-gold" strokeWidth={1.4} aria-label="Location" /></dt>

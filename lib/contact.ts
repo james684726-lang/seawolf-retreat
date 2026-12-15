@@ -45,6 +45,7 @@ export function validateContact(d: ContactPayload): ContactErrors {
   req("dogBreed", "your dog's breed or mix");
   req("dogAge", "your dog's age", 40);
   if (!d.service || !serviceOptions.some((o) => o.value === d.service)) e.service = "Please choose a service.";
-  if ((d.message ?? "").length > 3000) e.message = "Please keep your message under 3,000 characters.";
+  // mailto: links have practical length limits in some mail apps, so keep messages short.
+  if ((d.message ?? "").length > 1500) e.message = "Please keep your message under 1,500 characters.";
   return e;
 }

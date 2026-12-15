@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleAlert, CircleCheck, Loader2, Phone, Send } from "lucide-react";
+import { CircleAlert, Mail, Phone, Send } from "lucide-react";
 import { emptyContact, serviceOptions, validateContact, type ContactErrors, type ContactPayload } from "@/lib/contact";
 import { site } from "@/data/site";
+import { inquiryMailto } from "@/lib/mailto";
 import { cn, motionTokens } from "@/lib/utils";
 
-type Status = "idle" | "submitting" | "success" | "error" | "not-configured";
+type Status = "idle" | "opened";
 
 export default function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [data, setData] = useState<ContactPayload>({
@@ -16,6 +17,7 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
   const [errors, setErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof ContactPayload, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [mailto, setMailto] = useState("");
 
   const set = (k: keyof ContactPayload) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const next = { ...data, [k]: e.target.value };
@@ -34,32 +36,41 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string; errors?: ContactErrors };
-      if (res.ok && json.ok) { setStatus("success"); return; }
-      if (json.code === "invalid" && json.errors) { setErrors(json.errors); setStatus("idle"); return; }
-      setStatus(json.code === "not_configured" ? "not-configured" : "error");
-    } catch {
-      setStatus("error");
-    }
+    if (data.website) return; // honeypot
+    // Open the visitor's email app with the inquiry pre-filled (mailto:).
+    const link = inquiryMailto(data);
+    setMailto(link);
+    window.location.href = link;
+    setStatus("opened");
   }
 
-  if (status === "success") {
+  if (status === "opened") {
     return (
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: motionTokens.ease }}
         className="flex flex-col items-center px-6 py-16 text-center" role="status">
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-forest text-gold-soft">
-          <CircleCheck className="h-9 w-9" strokeWidth={1.3} aria-hidden />
+          <Mail className="h-9 w-9" strokeWidth={1.3} aria-hidden />
         </span>
-        <h3 className="mt-8 font-serif text-4xl">Thank you, {data.ownerName.split(" ")[0]}.</h3>
+        <h3 className="mt-8 font-serif text-4xl">Almost there, {data.ownerName.split(" ")[0]}.</h3>
         <p className="mt-4 max-w-md text-ink/70">
-          Your inquiry for {data.dogName} has been received. We’ll be in touch soon — or call us at{" "}
-          <a href={site.phone.href} className="text-forest underline underline-offset-4">{site.phone.display}</a>.
+          Your email app should now be open with your inquiry for {data.dogName} filled in.
+          Just press <strong className="font-semibold text-forest">Send</strong> to reach us.
+        </p>
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+          <a href={mailto}
+            className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ivory hover:bg-woodland">
+            <Mail className="h-4 w-4" strokeWidth={1.6} aria-hidden /> Open email again
+          </a>
+          <a href={site.phone.href} className="inline-flex items-center gap-2 text-sm text-forest underline underline-offset-4">
+            <Phone className="h-4 w-4" strokeWidth={1.6} aria-hidden /> or call {site.phone.display}
+          </a>
+        </div>
+        <p className="mt-6 text-xs text-ink/50">
+          Email app didn’t open? Write to us at{" "}
+          <a href={`mailto:${site.email}`} className="text-forest underline underline-offset-2">{site.email}</a>.
         </p>
         <button type="button" onClick={() => { setData(emptyContact); setTouched({}); setErrors({}); setStatus("idle"); }}
-          className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-forest link-underline">Send another inquiry</button>
+          className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-forest link-underline">Start a new inquiry</button>
       </motion.div>
     );
   }
@@ -112,38 +123,14 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
         </div>
       </fieldset>
 
-      <AnimatePresence>
-        {(status === "error" || status === "not-configured") && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-            role="alert" className="overflow-hidden">
-            <div className="flex gap-4 border border-earth/40 bg-cream p-5 text-sm text-ink/75">
-              <CircleAlert className="h-5 w-5 shrink-0 text-earth" strokeWidth={1.6} aria-hidden />
-              <div>
-                <p className="font-semibold text-forest">
-                  {status === "not-configured" ? "Online inquiries aren’t connected just yet." : "Your inquiry wasn’t sent."}
-                </p>
-                <p className="mt-1">
-                  {status === "not-configured"
-                    ? "Nothing was submitted. Please call us — we’d love to hear about your dog."
-                    : "Something went wrong on our side. Please try again, or call us directly."}
-                </p>
-                <a href={site.phone.href} className="mt-3 inline-flex items-center gap-2 font-semibold text-forest">
-                  <Phone className="h-4 w-4" strokeWidth={1.6} aria-hidden /> {site.phone.display}
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <div className="flex flex-col gap-5 border-t border-forest/10 pt-8 md:flex-row md:items-center md:justify-between">
         <p id="form-note" className="max-w-sm text-xs leading-relaxed text-ink/50">
-          Fields marked * are required. Submitting an inquiry doesn’t confirm enrollment; we’ll follow up to discuss your dog and next steps.
+          Fields marked * are required. Pressing the button opens your email app with your inquiry ready to send to {site.email}. Sending an inquiry doesn’t confirm enrollment.
         </p>
-        <button type="submit" disabled={status === "submitting"}
+        <button type="submit"
           className="group inline-flex items-center justify-center gap-3 rounded-full bg-forest px-9 py-4 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ivory transition-all duration-500 ease-retreat hover:bg-woodland active:scale-[0.98] disabled:cursor-wait disabled:opacity-70">
-          {status === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={1.6} aria-hidden />}
-          {status === "submitting" ? "Sending" : "Send inquiry"}
+          <Send className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={1.6} aria-hidden />
+          Send via email
         </button>
       </div>
     </form>

@@ -1,7 +1,8 @@
 import { Check, Gift } from "lucide-react";
-import Link from "next/link";
 import { formatPrice, type Package } from "@/data/pricing";
 import { cn } from "@/lib/utils";
+import { packageMailto } from "@/lib/mailto";
+import { Mail } from "lucide-react";
 
 const FULL_DAY = 45;
 
@@ -37,11 +38,12 @@ export default function PackageCard({ pkg }: { pkg: Package }) {
         <li className="flex gap-3"><Check className="h-4 w-4 shrink-0 text-gold" aria-hidden />No automatic renewal</li>
       </ul>
 
-      <Link href={`/contact?service=${pkg.id}`}
+      <a href={packageMailto(pkg)}
         className={cn("mt-auto inline-flex w-full items-center justify-center rounded-full py-4 pt-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-500",
           "mt-10", featured ? "bg-gold text-woodland hover:bg-gold-soft" : "border border-forest/30 text-forest hover:bg-forest hover:text-ivory")}>
-        Inquire about this package
-      </Link>
+        <Mail className="mr-2 h-4 w-4" strokeWidth={1.6} aria-hidden />
+        Request this package
+      </a>
     </div>
   );
 }

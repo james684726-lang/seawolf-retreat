@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { footerNav } from "@/data/navigation";
 import { site } from "@/data/site";
 import Crest from "@/components/shared/Crest";
@@ -37,6 +37,11 @@ export default function Footer() {
             <a href={site.phone.href} className="flex items-center gap-3 font-serif text-2xl text-ivory hover:text-gold-soft">
               <Phone className="h-5 w-5 text-gold" strokeWidth={1.4} aria-hidden />{site.phone.display}
             </a>
+            {site.email && (
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all hover:text-ivory">
+                <Mail className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} aria-hidden />{site.email}
+              </a>
+            )}
             <p className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} aria-hidden />
               <span>{site.location.display}<br /><span className="text-cream/50">{site.location.county} · Serving the greater St. Augustine area</span></span>
