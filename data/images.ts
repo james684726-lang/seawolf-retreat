@@ -2,14 +2,16 @@
  * Central image registry — replace a file here and it updates site-wide.
  * kind:
  *  - "photo"   = authentic client property photograph
- *  - "concept" = concept illustration / rendering (must be labelled on the page)
+ *  - "concept"      = illustration of a PLANNED / future facility (labelled "Concept illustration")
+ *  - "illustration" = editorial illustration of an existing space (labelled "Illustration")
+ *  - "founder"      = authentic photograph of the founder (labelled "Our founder")
  */
 export type SiteImage = {
   src: string;
   alt: string;
   width: number;
   height: number;
-  kind: "photo" | "concept";
+  kind: "photo" | "concept" | "illustration" | "founder";
 };
 
 export const images = {
@@ -42,5 +44,49 @@ export const images = {
     src: "/images/dogs/dogs-meeting-in-the-field.jpg",
     alt: "Two shepherd-type dogs greeting each other on the grass under bright Florida sun",
     width: 1500, height: 2000, kind: "photo",
+  },
+
+  // --- Founder (client-supplied photographs) ---
+  founderPortrait: {
+    src: "/images/founder/founder-portrait.png",
+    alt: "Portrait of the founder of Sea Wolf Retreat, smiling, in a dark blazer and white T-shirt",
+    width: 304, height: 483, kind: "founder",
+  },
+  founderWithDog: {
+    src: "/images/founder/founder-with-dog.jpg",
+    alt: "The founder of Sea Wolf Retreat smiling cheek-to-cheek with his husky–shepherd at home",
+    width: 500, height: 342, kind: "founder",
+  },
+
+  // --- Editorial illustrations (created for the site; NOT photographs) ---
+  illusZenGarden: {
+    src: "/images/illustrations/zen-garden.jpg",
+    alt: "Illustration: a calm raked-gravel garden with stones, a cedar bench and a dog resting beneath a moss-draped oak",
+    width: 1600, height: 1200, kind: "illustration",
+  },
+  illusVeranda: {
+    src: "/images/illustrations/veranda.jpg",
+    alt: "Illustration: a shaded white porch with a rocking chair, water bowl and a dog resting on a cushion",
+    width: 1600, height: 1200, kind: "illustration",
+  },
+  illusDen: {
+    src: "/images/illustrations/den.jpg",
+    alt: "Illustration: a warm wood-panelled indoor lounge with two dogs resting on round beds by a window",
+    width: 1600, height: 1200, kind: "illustration",
+  },
+  illusKitchen: {
+    src: "/images/illustrations/kitchen.jpg",
+    alt: "Illustration: three frozen treat cups on a wooden board with pumpkin, berries and fresh herbs",
+    width: 1600, height: 1200, kind: "illustration",
+  },
+  illusCove: {
+    src: "/images/illustrations/cove.jpg",
+    alt: "Concept illustration: a dog splashing in a shallow splash pool beside a cedar fence",
+    width: 1600, height: 1200, kind: "concept",
+  },
+  illusLookout: {
+    src: "/images/illustrations/lookout.jpg",
+    alt: "Concept illustration: a raised wooden lookout platform among live oaks at sunset",
+    width: 1600, height: 1200, kind: "concept",
   },
 } satisfies Record<string, SiteImage>;

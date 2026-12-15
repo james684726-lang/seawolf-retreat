@@ -6,7 +6,9 @@ import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import Reveal from "@/components/shared/Reveal";
 import StatusBadge from "@/components/shared/StatusBadge";
-import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
+import Image from "next/image";
+import { images } from "@/data/images";
+import PhotoLabel from "@/components/shared/PhotoLabel";
 import { MossDivider } from "@/components/shared/Botanical";
 import FlavorFeature from "@/components/kitchen/FlavorFeature";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -39,8 +41,9 @@ export default function KitchenPage() {
       <section className="bg-cream py-20">
         <div className="container grid max-w-6xl gap-10 md:grid-cols-5">
           <Reveal className="md:col-span-2">
-            <div className="aspect-[3/4] overflow-hidden rounded-sm">
-              <ImagePlaceholder tone="forest" icon="IceCreamCone" label="Combined flavor menu graphic" />
+            <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
+              <Image src={images.illusKitchen.src} alt={images.illusKitchen.alt} fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
+              <PhotoLabel kind="illustration" className="absolute left-4 top-4" />
             </div>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col justify-center md:col-span-3">

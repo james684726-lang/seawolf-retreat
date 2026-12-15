@@ -43,18 +43,22 @@ export const daycareChapters: {
   {
     number: "V", title: "Climate-controlled indoor comfort", kicker: "Cool when it counts", icon: "Thermometer",
     text: "When the Florida sun is at its strongest, dogs can retreat indoors to a climate-controlled space to rest and recharge.",
+    image: images.illusDen,
   },
   {
     number: "VI", title: "Water play", kicker: "When the weather allows", icon: "Waves",
     text: "Water play is offered when the weather permits and when it suits the individual dog. A permanent, enhanced splash area at The Cove is planned for the future.",
     note: "Enhanced splash area — Coming Soon",
+    image: images.illusCove,
   },
   {
     number: "VII", title: "Individual attention", kicker: "Known by name", icon: "Heart",
     text: "Smaller groups mean more time for each dog — learning their preferences, noticing their moods and giving them the attention they deserve.",
+    image: images.founderWithDog,
   },
   {
     number: "VIII", title: "Candid photographs & report cards", kicker: "Stay connected", icon: "Camera",
     text: "Owners receive candid photographs and report cards, so you can see a little of your dog's day — and the Sea Wolf in them.",
+    image: images.meadowSunrise,
   },
 ];

@@ -66,7 +66,7 @@ export const retreatAreas: RetreatArea[] = [
       "Not every dog wants to be in the middle of the action. The Zen Garden offers a quieter setting for dogs who prefer a gentler rhythm.", // DRAFT
     icon: "Flower2",
     status: "open",
-    imageNeeded: "Zen Garden photograph",
+    image: images.illusZenGarden,
   },
   {
     slug: "veranda",
@@ -78,7 +78,7 @@ export const retreatAreas: RetreatArea[] = [
       "A covered transition between the outdoors and indoors — a place to settle, rehydrate with fresh filtered water and catch a breeze.", // DRAFT
     icon: "Sofa",
     status: "open",
-    imageNeeded: "Veranda photograph",
+    image: images.illusVeranda,
   },
   {
     slug: "den",
@@ -92,7 +92,7 @@ export const retreatAreas: RetreatArea[] = [
     status: "open",
     // The client document contains unfurnished Den reference photos and a Den concept rendering.
     // Do NOT use the unfurnished photos to imply the finished look; label the rendering as a concept.
-    imageNeeded: "Approved Den concept rendering (label as concept)",
+    image: images.illusDen,
   },
   {
     slug: "kitchen",
@@ -104,7 +104,7 @@ export const retreatAreas: RetreatArea[] = [
       "Thoughtfully prepared in small batches using wholesome ingredients, our signature frozen treats offer a delicious moment of indulgence after a day of adventure — always with owner dietary approval.",
     icon: "IceCreamCone",
     status: "open",
-    imageNeeded: "Approved culinary imagery",
+    image: images.illusKitchen,
   },
   {
     slug: "cove",
@@ -117,7 +117,7 @@ export const retreatAreas: RetreatArea[] = [
     icon: "Waves",
     status: "partial",
     statusNote: "Enhanced splash area — Coming Soon",
-    imageNeeded: "Cove image (concept illustrations must be labelled)",
+    image: images.illusCove,
   },
   {
     slug: "lookout",
@@ -130,6 +130,6 @@ export const retreatAreas: RetreatArea[] = [
     icon: "Binoculars",
     status: "coming-soon",
     statusNote: "Coming Soon",
-    imageNeeded: "Lookout concept (label as concept)",
+    image: images.illusLookout,
   },
 ];

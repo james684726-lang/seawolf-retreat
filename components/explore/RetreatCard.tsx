@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { RetreatArea } from "@/data/retreat";
 import { cn } from "@/lib/utils";
 import { GhostNumber, OakSprig } from "@/components/shared/Botanical";
+import PhotoLabel from "@/components/shared/PhotoLabel";
 import StatusBadge from "@/components/shared/StatusBadge";
 import Icon from "@/components/shared/Icon";
 
@@ -33,6 +34,7 @@ export default function RetreatCard({ area, className, tall }: { area: RetreatAr
           {area.statusNote && <StatusBadge tone={area.status === "partial" ? "dark" : "gold"}>{area.status === "partial" ? "Splash area · Coming Soon" : "Coming Soon"}</StatusBadge>}
         </div>
         <div>
+          {area.image && area.image.kind !== "photo" && <PhotoLabel kind={area.image.kind} className="mb-4" />}
           <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold-soft transition-colors duration-500 group-hover:bg-gold group-hover:text-woodland">
             <Icon name={area.icon} className="h-5 w-5" />
           </span>

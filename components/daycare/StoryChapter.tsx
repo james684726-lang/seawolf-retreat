@@ -18,7 +18,7 @@ export default function StoryChapter({ chapter, index }: { chapter: Chapter; ind
         {chapter.image ? (
           <ImageReveal className={cn("rounded-sm", chapter.image.height > chapter.image.width ? "mx-auto aspect-[4/5] max-w-md mask-arch" : "aspect-[4/3]")}>
             <Image src={chapter.image.src} alt={chapter.image.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-            <PhotoLabel kind="photo" className="absolute bottom-4 left-1/2 -translate-x-1/2" />
+            <PhotoLabel kind={chapter.image.kind} className="absolute bottom-4 left-1/2 -translate-x-1/2" />
           </ImageReveal>
         ) : (
           <Reveal>

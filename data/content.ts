@@ -33,7 +33,8 @@ export const aboutPillars = [
 export const founder = {
   name: null as string | null, // TODO(client): founder's name as it should appear
   role: "Founder, Sea Wolf Retreat",
-  portrait: null as string | null, // TODO(asset): authentic founder portrait — never use a stand-in photo
+  portrait: "/images/founder/founder-portrait.png" as string | null, // authentic, client-supplied
+  withDog: "/images/founder/founder-with-dog.jpg" as string | null,
   bio: {
     pending: true,
     source: "Meet the Founder — approved founder biography",
